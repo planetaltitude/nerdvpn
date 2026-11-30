@@ -13,7 +13,20 @@
     },
     "condition": {
       "resourceTypes": ["main_frame", "sub_frame"],
-      "requestDomains": ["x.com", "www.x.com"]
+      "requestDomains": ["x.com"],
+      "excludedRequestDomains": ["api.x.com"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "resourceTypes": ["main_frame", "sub_frame"],
+      "requestDomains": ["x.com"],
+      "regexFilter": "^https?://[^/]+/(oauth2?|i/oauth2?|login|i/flow/login)([/?#]|$)"
     }
   }
 ]
